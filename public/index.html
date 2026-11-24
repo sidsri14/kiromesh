@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiroMesh — Sovereign Multi-Agent Network</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #121929;
+      --border: #202b42;
+      --accent-cyan: #00f2fe;
+      --accent-violet: #8e2de2;
+      --text-main: #f0f4fc;
+      --text-dim: #8b9bb4;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    h1 {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      padding: 0.35rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      color: var(--accent-cyan);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    pre {
+      background: #060911;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      max-height: 260px;
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--accent-violet), #4a00e0);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>KiroMesh Decentralized Topology</h1>
+      <p style="color: var(--text-dim); font-size: 0.9rem; margin-top: 0.3rem;">Autonomous Multi-Agent Telemetry & State Synchronization</p>
+    </div>
+    <div class="badge">● Mesh Node Online</div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>🌐 Node Topology</h2>
+      <pre id="topology-data">Loading mesh state...</pre>
+      <button class="btn" onclick="fetchTopology()">Refresh Topology</button>
+    </div>
+
+    <div class="card">
+      <h2>⚡ Synchronized State Store</h2>
+      <pre id="state-data">Loading distributed memory...</pre>
+      <button class="btn" onclick="fetchState()">Refresh Store</button>
+    </div>
+  </div>
+
+  <script>
+    async function fetchTopology() {
+      try {
+        const res = await fetch('/api/topology');
+        const data = await res.json();
+        document.getElementById('topology-data').textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById('topology-data').textContent = 'Failed to load topology';
+      }
+    }
+
+    async function fetchState() {
+      try {
+        const res = await fetch('/api/state');
+        const data = await res.json();
+        document.getElementById('state-data').textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById('state-data').textContent = 'Failed to load state';
+      }
+    }
+
+    fetchTopology();
+    fetchState();
+    setInterval(() => {
+      fetchTopology();
+      fetchState();
+    }, 4000);
+  </script>
+</body>
+</html>

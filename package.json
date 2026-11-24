@@ -1,0 +1,20 @@
+{
+  "name": "kiromesh-agent-network",
+  "version": "1.0.0",
+  "description": "Decentralized peer-to-peer telemetry and state coordination mesh for autonomous multi-agent swarms",
+  "main": "src/server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "kiro",
+    "agentic-mesh",
+    "p2p-telemetry",
+    "multi-agent",
+    "decentralized"
+  ],
+  "author": "Siddharth Srivastava",
+  "license": "MIT"
+}
