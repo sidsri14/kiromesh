@@ -21,7 +21,7 @@ KiroMesh is a lightweight, zero-dependency peer-to-peer telemetry and state sync
 
 ```bash
 # Clone and run
-git clone https://github.com/Siddharth1502/kiromesh.git
+git clone https://github.com/sidsri14/kiromesh.git
 cd kiromesh
 npm start
 ```
