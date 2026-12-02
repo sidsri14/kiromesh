@@ -36,3 +36,20 @@ Visit `http://localhost:7400` to inspect the live mesh topology.
 npm test
 ```
 All unit and property tests execute natively via `node:test` with 0 external dependencies.
+
+---
+
+## Skeleton Crew Applications (2 Distinct Apps Built on `KiroMeshNode`)
+
+To demonstrate the versatility of the lean `KiroMeshNode` skeleton (`src/mesh_node.mjs`), this repository includes two independent applications under `apps/`:
+
+1. **`apps/swarm-task-router/` (`SwarmTaskRouter`)** — Autonomous capability-based task dispatcher that matches incoming workloads to healthy mesh peers and replicates task leases via gossip state.
+   ```bash
+   node apps/swarm-task-router/index.mjs
+   ```
+2. **`apps/edge-sla-watchdog/` (`EdgeSlaWatchdog`)** — Edge-node heartbeat & TTL expiration watchdog that detects stale peers and gossips high-severity SLA incident envelopes across the swarm.
+   ```bash
+   node apps/edge-sla-watchdog/index.mjs
+   ```
+
+Both applications are verified by automated unit tests in `test/apps.test.mjs` (`11/11` passing via `npm test`).
